@@ -964,7 +964,7 @@ function move(si, from, to) {
 /* ---------- two homes: the PC board edits TODO.md through its little server; the phone copy (a Google Apps Script
    web app) keeps changes as "pending" rows that the next sync folds into TODO.md. ---------- */
 const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-const STATS_URL = "https://stats.comettea.com/stats";
+const STATS_URL = "https://stats.comettea.com/live";
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 /* The installed copy (github.com/Hyphen-05/cometfly-todo, served by GitHub Pages) is this page too. It reaches the
    board's store over plain HTTPS, with the key that opening the page once as …/#k=<key> saved on the phone. The store
@@ -1056,7 +1056,7 @@ function showInstalls(o) {
   const el = $("#installs");
   el.textContent = ""; el.title = "";
   // Ballpit has no estimate: its slot holds a link to the stats page instead, so the header keeps its shape.
-  if (BOARD === "ballpit") { el.innerHTML = `<a class="statslink" href="${STATS_URL}" target="_blank" rel="noopener"><b>stats</b> <span class="dim">· players, games, live ↗</span></a>`; return; }
+  if (BOARD === "ballpit") { el.innerHTML = `<a class="statslink" href="${STATS_URL}" target="_blank" rel="noopener"><b>live analytics</b> <span class="dim">↗</span></a>`; return; }
   if (!o || !o.text) return;
   el.title = o.text + " · " + ago(o.at);
   const total = /≈\s*([\d,]+)/.exec(o.text), pace = /~(\d+)\/day/.exec(o.text), day = /~(\d+) in 24 h/.exec(o.text);
